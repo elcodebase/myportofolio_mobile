@@ -1,5 +1,17 @@
 [![CI](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml)
 
+### Setup
+Backend Django: https://github.com/elcodebase/myportofolio
+API deploy: https://jehezkiel-jefferson-myportofolio.pws.cs.ui.ac.id
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+flutter run --dart-define=API_BASE_URL=https://jehezkiel-jefferson-myportofolio.pws.cs.ui.ac.id
+```
+
 ### Tugas 7
 
 1. widget tree merupakan representasi dari semua widget UI. Pada saat widget parent di rebuild, widget child juga akan ikut di rebuild. 
