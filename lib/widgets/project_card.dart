@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myportofolio_mobile/screens/education_form.dart';
+import 'package:myportofolio_mobile/screens/certification_form.dart';
+import 'package:myportofolio_mobile/screens/certification_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
@@ -39,11 +40,20 @@ class ItemCard extends StatelessWidget {
               context,
               MaterialPageRoute<void>(builder: (context) => ProjectFormPage()),
             );
-          } else if (item.name == "Tambah Edukasi") {
+          } else if (item.name == "Lihat Sertifikasi") {
             Navigator.push(
               context,
               MaterialPageRoute<void>(
-                builder: (context) => const EducationFormPage(),
+                builder: (context) => const CertificationListScreen(),
+              ),
+            );
+          } else if (item.name == "Tambah Sertifikasi") {
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (context) => const CertificationFormPage(),
               ),
             );
           } else if (item.name == "Logout") {
