@@ -1,3 +1,5 @@
+[![CI](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml)
+
 ### Tugas 7
 
 1. widget tree merupakan representasi dari semua widget UI. Pada saat widget parent di rebuild, widget child juga akan ikut di rebuild. 
