@@ -1,38 +1,3 @@
-# myportofolio_mobile
-
-[![CI](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/elcodebase/myportofolio_mobile/actions/workflows/main.yaml)
-
-Aplikasi mobile portofolio pribadi berbasis Flutter (Pemrograman Berbasis Platform).
-Halaman utama menampilkan identitas pemilik (NPM, Nama, Kelas) dan menu aksi
-(Lihat Proyek, Tambah Proyek, Lihat Sertifikasi, Tambah Sertifikasi, Logout) yang menampilkan SnackBar saat ditekan.
-Daftar proyek dan sertifikasi diambil dari backend Django dan bisa dilihat tanpa login.
-Kartu Tambah Proyek dan Tambah Sertifikasi, serta drawer, membuka formulir dengan validasi
-yang membutuhkan login sebelum data dikirim ke backend.
-
-## Setup
-
-Backend Django: https://github.com/elcodebase/myportofolio
-
-URL API: https://jehezkiel-jefferson-myportofolio.pws.cs.ui.ac.id/api/v1/
-
-1. Pasang [Flutter SDK](https://docs.flutter.dev/get-started/install).
-2. Clone repositori ini, lalu jalankan `flutter pub get`.
-3. Hasilkan berkas `*.g.dart` dengan `dart run build_runner build --delete-conflicting-outputs`.
-4. Jalankan backend di repositori Django:
-   ```
-   pip install -r requirements.txt
-   python manage.py migrate
-   python manage.py createsuperuser
-   python manage.py runserver
-   ```
-5. Jalankan aplikasi sesuai target:
-   - Emulator Android (default `http://10.0.2.2:8000`): `flutter run`
-   - Chrome: `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000`
-   - Perangkat Android fisik: `adb reverse tcp:8000 tcp:8000`, lalu `flutter run --dart-define=API_BASE_URL=http://localhost:8000`
-   - Backend yang sudah di-deploy: `flutter run --dart-define=API_BASE_URL=https://jehezkiel-jefferson-myportofolio.pws.cs.ui.ac.id`
-6. Login dengan akun superuser Django untuk menambah proyek atau sertifikasi.
-7. Cek kualitas kode dengan `dart format .` dan `flutter analyze`.
-
 ### Tugas 7
 
 1. widget tree merupakan representasi dari semua widget UI. Pada saat widget parent di rebuild, widget child juga akan ikut di rebuild. 
